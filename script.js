@@ -33,10 +33,25 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ message_history: messageHistory })
         });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.detail || `Request failed (${response.status})`);
-        const reply = data.reply ?? data["AI Response "] ?? "No reply was returned.";
-        waiting.textContent = reply;
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(errorText || `Request failed (${response.status})`);
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let reply = "";
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          reply += decoder.decode(value, { stream: true });
+          waiting.textContent = reply;
+          messages.scrollTop = messages.scrollHeight;
+        }
+
+        reply += decoder.decode();
+        waiting.textContent = reply || "No reply was returned.";
         messageHistory.push({ role: "assistant", message: reply });
       } catch (error) {
         messageHistory.pop();

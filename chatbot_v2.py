@@ -10,7 +10,7 @@ api_key = os.getenv("OPENROUTER_API_KEY")
 model = ChatOpenAI(
     model=os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini"),
     api_key=api_key,
-    base_url="https://openrouter.ai/api/v1",max_completion_tokens=50
+    base_url="https://openrouter.ai/api/v1"
 )
 
 def run():
