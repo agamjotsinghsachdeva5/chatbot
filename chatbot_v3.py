@@ -15,21 +15,21 @@ llm = ChatOpenAI(
 )
 
 @tool
-def calculator (arg_1 : float ,arg_2 : float , operation : str ) -> str:
+def calculator (arg_1 : float ,arg_2 : float , operation : str ) -> str | float :
     """This tool takes two float numbers and one operation as arguments. 
     Based on the operation it performs the calculation and returs the string of resultant float 
-    Operations = 1, addition 2, subtraction 3, multiplication 4, division"""
+    Operations = addition, subtraction, multiplication, division"""
     if operation=="addition":
-        return str(arg_1 + arg_2)
+        return (arg_1 + arg_2)
     if operation=="subtraction":
-        return str(arg_1 - arg_2)
+        return (arg_1 - arg_2)
     if operation=="multiplication":
-        return str(arg_1 * arg_2)
+        return (arg_1 * arg_2)
     if operation=="division":
         if arg_2==0:
             return f"Can't divide by zero."
         else:
-            return str(arg_1 / arg_2)
+            return (arg_1 / arg_2)
 
 tool_list= [calculator]   
 tool_map = {tool.name: tool for tool in tool_list}
